@@ -1,9 +1,16 @@
 <div class="app-container">
-  <header>
+  <header *ngIf="isLoggedIn">
     <h1>?? {{ title }}</h1>
     <nav>
-      <a routerLink="/employee" routerLinkActive="active">Submit Claim</a>
-      <a routerLink="/admin" routerLinkActive="active">Admin Dashboard</a>
+      <a *ngIf="isEmployee" routerLink="/employee" routerLinkActive="active">Submit Claim</a>
+      <a *ngIf="isAdmin" routerLink="/admin" routerLinkActive="active">Admin Dashboard</a>
+      <span class="user-info">
+        <span class="username">{{ currentUser?.username }}</span>
+        <span class="role-badge" [class.admin]="isAdmin" [class.employee]="isEmployee">
+          {{ currentUser?.role }}
+        </span>
+      </span>
+      <button class="btn-logout" (click)="logout()">Logout</button>
     </nav>
   </header>
 
@@ -11,7 +18,7 @@
     <router-outlet></router-outlet>
   </main>
 
-  <footer>
+  <footer *ngIf="isLoggedIn">
     <p>Expense Claim Portal © 2025 | Built with Angular & .NET 8</p>
   </footer>
 </div>

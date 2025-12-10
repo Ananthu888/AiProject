@@ -10,6 +10,7 @@ namespace AiProject.Data
         }
 
         public DbSet<ExpenseClaim> ExpenseClaims { get; set; }
+        public DbSet<User> Users { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -43,6 +44,30 @@ namespace AiProject.Data
                     Status = "Approved",
                     EmployeeName = "Bob Johnson",
                     SubmittedDate = DateTime.UtcNow.AddDays(-3)
+                }
+            );
+
+            // Seed default admin and employee users
+            modelBuilder.Entity<User>().HasData(
+                new User
+                {
+                    Id = 1,
+                    Username = "admin",
+                    Email = "admin@example.com",
+                    // Password: "Admin@123" (hashed)
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+                    Role = UserRole.Admin,
+                    CreatedAt = DateTime.UtcNow
+                },
+                new User
+                {
+                    Id = 2,
+                    Username = "employee",
+                    Email = "employee@example.com",
+                    // Password: "Employee@123" (hashed)
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Employee@123"),
+                    Role = UserRole.Employee,
+                    CreatedAt = DateTime.UtcNow
                 }
             );
         }
